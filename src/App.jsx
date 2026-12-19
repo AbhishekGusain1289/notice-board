@@ -16,23 +16,18 @@ function App(){
     const draggingNoteId = useRef(null)
     const lastNoteMousePosition = useRef({x: 0, y: 0})
     const [selectedNoteId, setSelectedNoteId] = useState(null)
-    // const [notePosition, setNotePosition] = useState({
-    //     x: 300,
-    //     y: 200
-    // })
-
 
 
     const [items, setItems] = useState([])
 
     useEffect(() => {
-        document.addEventListener("mousemove", handleMouseMove)
-        document.addEventListener("mouseup", handleMouseUp)
+        document.addEventListener("pointermove", handleMouseMove)
+        document.addEventListener("pointerup", handleMouseUp)
       
 
         return(() => {
-            document.removeEventListener("mousemove", handleMouseMove)
-            document.removeEventListener("mouseup", handleMouseUp)
+            document.removeEventListener("pointermove", handleMouseMove)
+            document.removeEventListener("pointerup", handleMouseUp)
 
         })
     }, [])
@@ -73,7 +68,7 @@ function App(){
             <div 
                 className="canvas"
                 ref = {canvasRef}
-                onMouseDown={handleMouseDown}
+                onPointerDown={handleMouseDown}
                 onDoubleClick={(e)  => addNote(e)}
                 
             >
@@ -85,18 +80,13 @@ function App(){
                     
 
                 >
-                    {/* <Note
-                        notePosition = {notePosition}
-                        onMouseDown={handleNoteMouseDown}
-                    ></Note> */}
-
                     {items.map((item) => {
                         return (
 
                             <Note
                             key={item.id}
                             note={item}
-                            onMouseDown={(e) => handleNoteMouseDown(e, item.id)}
+                            onPointerDown={(e) => handleNoteMouseDown(e, item.id)}
                             ></Note>
                         )
                     })}
@@ -106,6 +96,11 @@ function App(){
             </div>
         </div>
     )
+    function generateId() {
+        return crypto.randomUUID
+            ? crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(36).slice(2)}`
+    }
 
     function addNote(e){
         e.stopPropagation()
@@ -116,7 +111,7 @@ function App(){
 
         const note = {
             
-            id: crypto.randomUUID(),
+            id: generateId(),
             x: x,
             y: y,
             type: "note"

@@ -6,23 +6,40 @@ import "../App.css";
 export default Note
 
 
-function Note({note, onMouseDown}){
-    const [noteText, setNoteText] = useState("Add text")
-    const [noteHeading, setNoteHeading] = useState("Heading")
+function Note({note, onPointerDown}){
+    const [noteText, setNoteText] = useState("")
+    const [noteHeading, setNoteHeading] = useState("")
 
-    const headingMeasureRef = useRef(null)
-    const textMeasureRef = useRef(null)
-    const [noteWidth, setNoteWidth] = useState(300)
-
+    const [size, setSize] = useState({ width: 300, height: 220 })
+    const resizing = useRef(false)
+    const resizeStart = useRef({ x: 0, y: 0, width: 0, height: 0 })
 
     useEffect(() => {
-        const headingWidth = headingMeasureRef.current.scrollWidth
-        const textWidth = textMeasureRef.current.scrollWidth
+        function handlePointerMover(e){
+            if(!resizing.current) return
 
-        const contentWidth = Math.max(headingWidth, textWidth)
+            const dx = e.clientX - resizeStart.current.x
+            const dy = e.clientY - resizeStart.current.y
 
-        setNoteWidth(Math.min(Math.max(contentWidth + 40, 220), 500))
-    }, [noteHeading, noteText])
+            setSize({
+                width: Math.max(220, resizeStart.current.width + dx),
+                height: Math.max(200, resizeStart.current.height + dy)
+            })
+        }
+
+        function handlePointerUp(){
+            resizing.current = false
+        }
+
+        document.addEventListener("pointermove", handlePointerMover)
+        document.addEventListener("pointerup", handlePointerUp)
+
+        return () => {
+            document.removeEventListener("pointermove", handlePointerMover)
+            document.removeEventListener("pointerup", handlePointerUp)
+        }
+    }, [])
+
 
     return(
         <div
@@ -30,9 +47,10 @@ function Note({note, onMouseDown}){
             style={{
                 top: note.y,
                 left: note.x,
-                width: noteWidth
+                width: size.width,
+                height: size.height
             }}
-            onMouseDown={onMouseDown}
+            onPointerDown={onPointerDown}
             onDoubleClick={(e) => e.stopPropagation()}
             
         >
@@ -40,26 +58,45 @@ function Note({note, onMouseDown}){
                 className="noteHeading"
                 value = {noteHeading}
                 onChange={(e) => setNoteHeading(e.target.value)}
-                onMouseDown={(e) => e.stopPropagation()}
+                onPointerDown={(e) => e.stopPropagation()}
+                placeholder="Heading"
+                spellCheck={false}
+                
             >
 
             </textarea>
             <textarea
                 value={noteText}
                 onChange={(e) => setNoteText(e.target.value)}
-                onMouseDown={(e) => e.stopPropagation()}
+                onPointerDown={(e) => e.stopPropagation()}
                 className="noteText"
+                placeholder="Notes"
+                spellCheck={false}
             >
-
             </textarea>
-                <span ref={headingMeasureRef} className="noteMeasure">
-                    {noteHeading || " "}
-                </span>
 
-                <span ref={textMeasureRef} className="noteMeasure">
-                    {noteText || " "}
-                </span>
+            <div 
+                className="resizeHandle"
+                onPointerDown={handleResizeStart}
+            ></div>
 
         </div>
     )
+
+    
+
+
+    function handleResizeStart(e){
+        e.stopPropagation()
+
+        resizing.current = true
+
+        resizeStart.current = {
+            x: e.clientX,
+            y: e.clientY,
+
+            width: size.width,
+            height: size.height
+        }
+    }
 }
