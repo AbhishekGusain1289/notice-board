@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 
 import "./App.css";
 import Note from "./components/Note";
+import CanvasImage from "./components/Image";
 
 export default App
 
@@ -15,10 +16,15 @@ function App(){
 
     const draggingNoteId = useRef(null)
     const lastNoteMousePosition = useRef({x: 0, y: 0})
-    const [selectedNoteId, setSelectedNoteId] = useState(null)
+    const [selectedItemId, setSelectedItemId] = useState(null)
 
 
     const [items, setItems] = useState([])
+
+    const itemComponents = {
+        note: Note,
+        image: CanvasImage
+    }
 
     useEffect(() => {
         document.addEventListener("pointermove", handleMouseMove)
@@ -47,9 +53,9 @@ function App(){
 
     useEffect(() => {
         function handleKeyDown(e){
-            if(e.key === "Delete" && selectedNoteId !== null){
-                setItems(prev => prev.filter(item => item.id !== selectedNoteId))
-                setSelectedNoteId(null)
+            if(e.key === "Delete" && selectedItemId !== null){
+                setItems(prev => prev.filter(item => item.id !== selectedItemId))
+                setSelectedItemId(null)
             }
         }
 
@@ -60,7 +66,7 @@ function App(){
             document.removeEventListener("keydown", handleKeyDown)
         }
         
-    }, [selectedNoteId])
+    }, [selectedItemId])
 
 
     return(
@@ -70,25 +76,40 @@ function App(){
                 ref = {canvasRef}
                 onPointerDown={handleMouseDown}
                 onDoubleClick={(e)  => addNote(e)}
+                tabIndex={0}
+                onPaste={(e) => handlePaste(e)} 
+                onDragOver={handleDragOver}
+                onDrop={handleDrop}
+                style={{
+                    backgroundPosition: `${position.x}px ${position.y}px, ${position.x}px ${position.y}px, ${position.x}px ${position.y}px`,
+                    backgroundSize: `${100 * position.zoom}px ${100 * position.zoom}px, ${100 * position.zoom}px ${100 * position.zoom}px, ${100 * position.zoom}px ${100 * position.zoom}px`
+                }}
                 
             >
                 <div 
                     className="world"
                     style={{
                         transform: `translate(${position.x}px, ${position.y}px) scale(${position.zoom})`
-                    }}
-                    
+                    }}>
+                    {items.map(item => {
+                        const ItemComponent = itemComponents[item.type]
 
-                >
-                    {items.map((item) => {
-                        return (
-
-                            <Note
-                            key={item.id}
-                            note={item}
-                            onPointerDown={(e) => handleNoteMouseDown(e, item.id)}
-                            ></Note>
-                        )
+                        return ItemComponent ? (
+                            <ItemComponent
+                                key={item.id}
+                                item={item}
+                                onPointerDown={(e) => handleItemMouseDown(e, item.id)}
+                                isSelected={selectedItemId === item.id}
+                                zoom = {position.zoom}
+                                onResize={(id, width, height) => {
+                                    setItems(prev => prev.map(item =>
+                                        item.id === id
+                                            ? { ...item, width, height }
+                                            : item
+                                        ))
+                                }}
+                            />
+                        ) : null
                     })}
 
                 </div>
@@ -96,6 +117,103 @@ function App(){
             </div>
         </div>
     )
+
+    function addImage(src, x, y) {
+        const img = new Image()
+
+        img.onload = () => {
+            setItems(prev => [...prev, {
+                id: generateId(),
+                type: "image",
+                src,
+                x: e.clientX,
+                y: e.clientY,
+                width: img.naturalWidth,
+                height: img.naturalHeight
+            }])
+        }
+
+        img.src = src
+    }
+    function handleDragOver(e) {
+        e.preventDefault()
+    }
+
+    function handleDrop(e) {
+        e.preventDefault()
+
+        const rect = canvasRef.current.getBoundingClientRect()
+
+        const x = (e.clientX - rect.left - position.x) / position.zoom
+        const y = (e.clientY - rect.top - position.y) / position.zoom
+
+        const files = e.dataTransfer.files
+
+        // Local image files
+        if (files.length > 0) {
+            for (const file of files) {
+                if (!file.type.startsWith("image/")) continue
+
+                const src = URL.createObjectURL(file)
+                addImage(src, x, y)
+            }
+            return
+        }
+
+    // Image URL from a website
+        const uri = e.dataTransfer.getData("text/uri-list")
+        const html = e.dataTransfer.getData("text/html")
+        const plainText = e.dataTransfer.getData("text/plain")
+
+        let src = uri.split("\n").find(line => line && !line.startsWith("#"))
+
+        if (!src && html) {
+            const doc = new DOMParser().parseFromString(html, "text/html")
+            src = doc.querySelector("img")?.src
+        }
+
+        if (!src && plainText.startsWith("http")) {
+            src = plainText
+        }
+
+        if (src && /^https?:\/\//i.test(src)) {
+            addImage(src, x, y)
+        }
+    }
+
+    function handlePaste(e) {
+        console.log("Paste event fired")
+        console.log("Available types:", e.clipboardData.types)
+
+        for (const item of e.clipboardData.items) {
+            if(item.type.startsWith("image/")){
+                const file =  item.getAsFile()
+                const src = URL.createObjectURL(file)
+
+
+                const img =   new Image()
+
+                img.onload = () => {
+                    
+                    const image = {
+                        id: generateId(),
+                        type: "image",
+                        src: src,
+                        x: 100,
+                        y: 100,
+                        width: img.naturalWidth,
+                        height: img.naturalHeight
+                    }
+    
+                    setItems(prev => [...prev, image])
+                }
+
+                img.src = src
+                
+            }
+        }
+    }
+
     function generateId() {
         return crypto.randomUUID
             ? crypto.randomUUID()
@@ -123,11 +241,10 @@ function App(){
         ]))
     }
 
-    function handleNoteMouseDown(e, id){
+    function handleItemMouseDown(e, id){
         e.stopPropagation()
         
-        setSelectedNoteId(id)
-        console.log(id)
+        setSelectedItemId(id)
 
         draggingNoteId.current = id
 

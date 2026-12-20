@@ -6,7 +6,7 @@ import "../App.css";
 export default Note
 
 
-function Note({note, onPointerDown}){
+function Note({item, onPointerDown}){
     const [noteText, setNoteText] = useState("")
     const [noteHeading, setNoteHeading] = useState("")
 
@@ -45,8 +45,8 @@ function Note({note, onPointerDown}){
         <div
             className="note"
             style={{
-                top: note.y,
-                left: note.x,
+                top: item.y,
+                left: item.x,
                 width: size.width,
                 height: size.height
             }}
