@@ -247,7 +247,6 @@ function App(){
 
     function handlePaste(e) {
         console.log("Paste event fired")
-        console.log("Available types:", e.clipboardData.types)
 
         for (const item of e.clipboardData.items) {
             if(item.type.startsWith("image/")){
