@@ -3,7 +3,7 @@ import "../App.css"
 
 export default Image
 
-function Image({item, onPointerDown, onResize, zoom}){
+function Image({item, onPointerDown, onResize, zoom, onChange}){
     const resizing = useRef(false)
     const resizeStart = useRef({ x: 0, y: 0, width: 0, height: 0, aspectRatio: 0 })
     const [noteHeading, setNoteHeading] = useState("")
@@ -47,6 +47,7 @@ function Image({item, onPointerDown, onResize, zoom}){
                 className="canvasImage"
                 key={item.id} 
                 onPointerDown={onPointerDown}
+                onDoubleClick={(e) => e.stopPropagation()}
                 style={{
                         position: "absolute",
                         top: item.y,
@@ -61,10 +62,15 @@ function Image({item, onPointerDown, onResize, zoom}){
                 }}
                 />
                 <textarea
-                    className="noteheading"
-                    value = {noteHeading}
+                    className="imageHeading"
+                    value = {item.description}
                     onDoubleClick={(e) => e.stopPropagation()}
-                    onChange={(e) => setNoteHeading(e.target.value)}
+                    onChange={(e) => {
+                        onChange({
+                            ...item,
+                            description: e.target.value
+                        })
+                    }}
                     onPointerDown={(e) => e.stopPropagation()}
                     placeholder="Description"
                     spellCheck={false}
@@ -80,7 +86,7 @@ function Image({item, onPointerDown, onResize, zoom}){
         </>
     )
 
-        function handleResizeStart(e){
+    function handleResizeStart(e){
         e.stopPropagation()
 
         resizing.current = true

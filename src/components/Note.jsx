@@ -6,7 +6,7 @@ import "../App.css";
 export default Note
 
 
-function Note({item, onPointerDown}){
+function Note({item, onPointerDown, onChange, onResize}){
     const [noteText, setNoteText] = useState("")
     const [noteHeading, setNoteHeading] = useState("")
 
@@ -21,10 +21,10 @@ function Note({item, onPointerDown}){
             const dx = e.clientX - resizeStart.current.x
             const dy = e.clientY - resizeStart.current.y
 
-            setSize({
-                width: Math.max(220, resizeStart.current.width + dx),
-                height: Math.max(200, resizeStart.current.height + dy)
-            })
+            onResize(item.id,
+                Math.max(220, resizeStart.current.width + dx),
+                Math.max(220, resizeStart.current.height + dy),
+            )
         }
 
         function handlePointerUp(){
@@ -38,7 +38,7 @@ function Note({item, onPointerDown}){
             document.removeEventListener("pointermove", handlePointerMover)
             document.removeEventListener("pointerup", handlePointerUp)
         }
-    }, [])
+    }, [item.id, onResize])
 
 
     return(
@@ -47,27 +47,38 @@ function Note({item, onPointerDown}){
             style={{
                 top: item.y,
                 left: item.x,
-                width: size.width,
-                height: size.height
+                width: item.width,
+                height: item.height
             }}
             onPointerDown={onPointerDown}
             onDoubleClick={(e) => e.stopPropagation()}
             
         >
-            <textarea
+            <input
+                type="text"
                 className="noteHeading"
-                value = {noteHeading}
-                onChange={(e) => setNoteHeading(e.target.value)}
+                value = {item.heading}
+                onChange={(e) => {
+                    onChange({
+                        ...item,
+                        heading: e.target.value
+                    })
+                }}
                 onPointerDown={(e) => e.stopPropagation()}
                 placeholder="Heading"
                 spellCheck={false}
                 
-            >
+            />
 
-            </textarea>
+            
             <textarea
-                value={noteText}
-                onChange={(e) => setNoteText(e.target.value)}
+                value={item.text}
+                onChange={(e) => {
+                    onChange({
+                        ...item,
+                        text: e.target.value
+                    })
+                }}
                 onPointerDown={(e) => e.stopPropagation()}
                 className="noteText"
                 placeholder="Notes"
@@ -95,8 +106,8 @@ function Note({item, onPointerDown}){
             x: e.clientX,
             y: e.clientY,
 
-            width: size.width,
-            height: size.height
+            width: item.width,
+            height: item.height
         }
     }
 }

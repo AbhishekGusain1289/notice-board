@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react"
 import "./App.css";
 import Note from "./components/Note";
 import CanvasImage from "./components/Image";
+import Checklist from "./components/Checklist";
+import ContextMenu from "./components/ContextMenu";
 
 export default App
 
@@ -13,6 +15,7 @@ function App(){
     const isDragging = useRef(false)
     const lastMousePosition = useRef({x: 0, y: 0})
     const canvasRef = useRef()
+    const [contextMenu, setContextMenu] = useState(null)
 
     const draggingNoteId = useRef(null)
     const lastNoteMousePosition = useRef({x: 0, y: 0})
@@ -23,7 +26,8 @@ function App(){
 
     const itemComponents = {
         note: Note,
-        image: CanvasImage
+        image: CanvasImage,
+        checklist: Checklist
     }
 
     useEffect(() => {
@@ -50,6 +54,10 @@ function App(){
     useEffect(() => {
         zoomRef.current = position.zoom
     }, [position.zoom])
+
+    useEffect(() => {
+        console.log(items)
+    },[items])
 
     useEffect(() => {
         function handleKeyDown(e){
@@ -84,8 +92,23 @@ function App(){
                     backgroundPosition: `${position.x}px ${position.y}px, ${position.x}px ${position.y}px, ${position.x}px ${position.y}px`,
                     backgroundSize: `${100 * position.zoom}px ${100 * position.zoom}px, ${100 * position.zoom}px ${100 * position.zoom}px, ${100 * position.zoom}px ${100 * position.zoom}px`
                 }}
+                onContextMenu={e => handleContextMenu(e)}
+                
                 
             >
+                {contextMenu && <ContextMenu
+                    position={contextMenu}
+                    onCreateNote={e => {
+                        
+                        addNote(e)
+                        setContextMenu(null)
+                    }}
+                    onCreateChecklist={e => {
+                        addChecklist(e)
+                        setContextMenu(null)
+                    }}
+                    onPointerDown={e => e.stopPropagation()}
+                />}
                 <div 
                     className="world"
                     style={{
@@ -107,7 +130,12 @@ function App(){
                                             ? { ...item, width, height }
                                             : item
                                         ))
-                                }}
+                                    }}
+                                onChange={(updatedItem) => {
+                                setItems(prev => prev.map(item =>
+                                    item.id === updatedItem.id ? updatedItem : item
+                                ))
+                            }}
                             />
                         ) : null
                     })}
@@ -118,6 +146,41 @@ function App(){
         </div>
     )
 
+    function handleContextMenu(e){
+        e.preventDefault()
+
+        const rect = canvasRef.current.getBoundingClientRect()
+
+        const x = (e.clientX - rect.left - position.x) / position.zoom
+        const y = (e.clientY - rect.top - position.y) / position.zoom
+        
+
+        setContextMenu({
+            x: e.clientX,
+            y: e.clientY
+        })
+    }
+    function addChecklist(e) {
+        e.stopPropagation()
+
+        const rect = canvasRef.current.getBoundingClientRect()
+
+        const x = (e.clientX - rect.left - position.x) / position.zoom
+        const y = (e.clientY - rect.top - position.y) / position.zoom
+
+        const checklist = {
+            id: generateId(),
+            type: "checklist",
+            x: x,
+            y: y,
+            width: 300,
+            height: 300,
+            tasks: [""]
+        }
+
+        setItems(prev => [...prev, checklist])
+    }
+
     function addImage(src, x, y) {
         const img = new Image()
 
@@ -126,10 +189,11 @@ function App(){
                 id: generateId(),
                 type: "image",
                 src,
-                x: e.clientX,
-                y: e.clientY,
+                x: x,
+                y: y,
                 width: img.naturalWidth,
-                height: img.naturalHeight
+                height: img.naturalHeight,
+                description:""
             }])
         }
 
@@ -232,7 +296,11 @@ function App(){
             id: generateId(),
             x: x,
             y: y,
-            type: "note"
+            type: "note",
+            width: 300,
+            height: 220,
+            text:"",
+            heading: ""
         }
 
         setItems(prev => ([
@@ -258,12 +326,15 @@ function App(){
     }
 
     function handleMouseDown(e){
+        
         isDragging.current = true
 
         lastMousePosition.current = {
             x: e.clientX,
             y: e.clientY
         }
+
+        setContextMenu(null)
     }
 
     function handleMouseMove(e){
