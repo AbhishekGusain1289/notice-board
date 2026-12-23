@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import "../App.css"
+import Pin from "./Pin"
 
 export default Image
 
@@ -55,6 +56,9 @@ function Image({item, onPointerDown, onResize, zoom, onChange}){
                         width: item.width,
                     }}
             >
+                <Pin
+                    item = {item}
+                />
                 <img src={item.src} alt="" 
                     style={{
                         width: item.width,

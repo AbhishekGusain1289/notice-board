@@ -1,5 +1,6 @@
 import { useEffect, useState,useRef } from "react"
 import "../App.css"
+import Pin from "./Pin"
 
 export default Checklist
 
@@ -59,6 +60,9 @@ function Checklist({item, onPointerDown, onResize, zoom, onChange}){
                 }}
                 
             >
+                <Pin
+                    item = {item}
+                />
                 <input type="text" placeholder="Checklist" className="checkListHeading" />
                 {item.tasks.map((task, index) => (
                     <div key={index}>

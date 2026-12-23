@@ -53,6 +53,7 @@ html, body, #root {
     border-radius: 5px;
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
 }
 
 .noteText {
@@ -111,11 +112,16 @@ html, body, #root {
     resize: none;
     vertical-align: middle;
 }
+.noteHeading:focus {
+    outline: none;
+    box-shadow: none;
+}
 
 .noteText{
     font-size: 17px;
     
 }
+
 
 .note textarea:focus {
     outline: none;
@@ -285,4 +291,28 @@ html, body, #root {
     background: transparent;
     border-style: none;
     
+}
+.pin {
+    width: 16px;
+    height: 16px;
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #a00000, #510000);
+    box-shadow:
+        1px 3px 5px rgba(0, 0, 0, 0.3),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.25);
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ff7777,
+        #ed0000 55%,
+        #a00000
+    );
+    left: 50%;
+    top: 5px;
+    transform: translateX(-50%);
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 
 import "../App.css";
+import Pin from "./Pin"
 
 
 export default Note
@@ -54,6 +55,10 @@ function Note({item, onPointerDown, onChange, onResize}){
             onDoubleClick={(e) => e.stopPropagation()}
             
         >
+            <Pin
+                key={item.key}
+                item = {item}
+            />
             <input
                 type="text"
                 className="noteHeading"

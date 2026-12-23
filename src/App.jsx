@@ -6,6 +6,7 @@ import CanvasImage from "./components/Image";
 import Checklist from "./components/Checklist";
 import ContextMenu from "./components/ContextMenu";
 
+
 export default App
 
 function App(){
@@ -96,6 +97,7 @@ function App(){
                 
                 
             >
+                
                 {contextMenu && <ContextMenu
                     position={contextMenu}
                     onCreateNote={e => {
@@ -114,29 +116,34 @@ function App(){
                     style={{
                         transform: `translate(${position.x}px, ${position.y}px) scale(${position.zoom})`
                     }}>
+                    
                     {items.map(item => {
                         const ItemComponent = itemComponents[item.type]
 
                         return ItemComponent ? (
-                            <ItemComponent
-                                key={item.id}
-                                item={item}
-                                onPointerDown={(e) => handleItemMouseDown(e, item.id)}
-                                isSelected={selectedItemId === item.id}
-                                zoom = {position.zoom}
-                                onResize={(id, width, height) => {
-                                    setItems(prev => prev.map(item =>
-                                        item.id === id
-                                            ? { ...item, width, height }
-                                            : item
+
+                                <ItemComponent
+                                    key={item.id}
+                                    item={item}
+                                    onPointerDown={(e) => handleItemMouseDown(e, item.id)}
+                                    isSelected={selectedItemId === item.id}
+                                    zoom = {position.zoom}
+                                    onResize={(id, width, height) => {
+                                        setItems(prev => prev.map(item =>
+                                            item.id === id
+                                                ? { ...item, width, height }
+                                                : item
+                                            ))
+                                        }}
+                                    onChange={(updatedItem) => {
+                                        setItems(prev => prev.map(item =>
+                                            item.id === updatedItem.id ? updatedItem : item
                                         ))
                                     }}
-                                onChange={(updatedItem) => {
-                                setItems(prev => prev.map(item =>
-                                    item.id === updatedItem.id ? updatedItem : item
-                                ))
-                            }}
-                            />
+                                    >
+                                </ItemComponent>
+                            
+                            
                         ) : null
                     })}
 
