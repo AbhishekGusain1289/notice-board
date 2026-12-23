@@ -1,23 +1,22 @@
 
 
-import "../App.css"
+    import "../App.css"
 
-export default Pin
+    export default Pin
 
-function Pin({item}){
+    function Pin({item}){
 
 
-    return(
+        return(
 
-        <div
-            className="pin"
-            style={{
-                position:"absolute",
-            }}
-            onDoubleClick={e => e.stopPropagation()}
-            onPointerDown={e => e.stopPropagation()}
-        >
+            <div
+                className="pin"
+                data-item-id={item.id}
 
-        </div>
-    )
-}
+                // onDoubleClick={e => e.stopPropagation()}
+                // onPointerDown={e => e.stopPropagation()}
+            >
+
+            </div>
+        )
+    }

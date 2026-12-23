@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react"
+import { act, useEffect, useRef, useState } from "react"
 
 import "./App.css";
 import Note from "./components/Note";
 import CanvasImage from "./components/Image";
 import Checklist from "./components/Checklist";
 import ContextMenu from "./components/ContextMenu";
+import Connections from "./components/Connections";
 
 
 export default App
@@ -17,6 +18,10 @@ function App(){
     const lastMousePosition = useRef({x: 0, y: 0})
     const canvasRef = useRef()
     const [contextMenu, setContextMenu] = useState(null)
+    const [connections, setConnections] = useState([])
+    const activeConnection = useRef(null)
+    const [draftConnection, setDraftConnection] = useState(null)
+    const [selectedConnectionId, setSelectedConnectionId] = useState(null)
 
     const draggingNoteId = useRef(null)
     const lastNoteMousePosition = useRef({x: 0, y: 0})
@@ -41,7 +46,7 @@ function App(){
             document.removeEventListener("pointerup", handleMouseUp)
 
         })
-    }, [])
+    }, [connections, position])
 
     useEffect(() => {
         const canvas = canvasRef.current
@@ -57,14 +62,31 @@ function App(){
     }, [position.zoom])
 
     useEffect(() => {
-        console.log(items)
-    },[items])
+        console.log("Updated connections:", connections)
+    }, [connections])
 
     useEffect(() => {
         function handleKeyDown(e){
-            if(e.key === "Delete" && selectedItemId !== null){
-                setItems(prev => prev.filter(item => item.id !== selectedItemId))
-                setSelectedItemId(null)
+            if (e.key === "Delete") {
+                if (selectedItemId !== null) {
+                    setItems(prev => prev.filter(item => item.id !== selectedItemId))
+
+                    setConnections(prev => prev.filter(connection =>
+                        connection.from !== selectedItemId &&
+                        connection.to !== selectedItemId
+                    ))
+
+                    setSelectedItemId(null)
+                }
+
+                if (selectedConnectionId !== null) {
+                    
+                    setConnections(prev => prev.filter(
+                        connection => connection.id !== selectedConnectionId
+                    ))
+
+                    setSelectedConnectionId(null)
+                }
             }
         }
 
@@ -75,7 +97,7 @@ function App(){
             document.removeEventListener("keydown", handleKeyDown)
         }
         
-    }, [selectedItemId])
+    }, [selectedItemId, selectedConnectionId])
 
 
     return(
@@ -115,8 +137,18 @@ function App(){
                     className="world"
                     style={{
                         transform: `translate(${position.x}px, ${position.y}px) scale(${position.zoom})`
-                    }}>
-                    
+                    }}
+                    onPointerDown={handleConnectionStart}
+                >
+                    <Connections
+                        connections={connections}
+                        draftConnection = {draftConnection}
+                        items={items}
+                        onSelectConnection={setSelectedConnectionId}
+
+                    >
+
+                    </Connections>
                     {items.map(item => {
                         const ItemComponent = itemComponents[item.type]
 
@@ -152,6 +184,32 @@ function App(){
             </div>
         </div>
     )
+
+    function handleConnectionStart(e){
+        const pin = e.target.closest(".pin")
+
+        if(!pin) return
+
+        const itemId = pin.dataset.itemId
+        const item = items.find(item => item.id === itemId)
+        const extraWidth = item.type === "image" ? 24 : 0
+        const pinX = item.x + (item.width + extraWidth) / 2
+
+
+        activeConnection.current = itemId
+
+        setDraftConnection({
+            from: {
+                x: pinX,
+                y: item.y + 13
+            },
+            to: {
+                x: pinX,
+                y: item.y + 13
+            }
+        })
+
+    }
 
     function handleContextMenu(e){
         e.preventDefault()
@@ -253,7 +311,7 @@ function App(){
     }
 
     function handlePaste(e) {
-        console.log("Paste event fired")
+        // console.log("Paste event fired")
 
         for (const item of e.clipboardData.items) {
             if(item.type.startsWith("image/")){
@@ -261,7 +319,7 @@ function App(){
                 const src = URL.createObjectURL(file)
 
 
-                const img =   new Image()
+                const img = new Image()
 
                 img.onload = () => {
                     
@@ -316,6 +374,7 @@ function App(){
     }
 
     function handleItemMouseDown(e, id){
+        if (e.target.closest(".pin")) return
         e.stopPropagation()
         
         setSelectedItemId(id)
@@ -326,12 +385,49 @@ function App(){
         lastNoteMousePosition.current.y = e.clientY
     }
 
-    function handleMouseUp(){
+    function handleMouseUp(e){
+        // console.log("POINTER UP FIRED", e.target)
+
         isDragging.current = false
         draggingNoteId.current = null
+
+        if (activeConnection.current !== null) {
+            const pin = e.target.closest(".pin")
+
+            if(pin){
+                const from = activeConnection.current
+                const to = pin.dataset.itemId
+
+                // if(from === to) return
+
+                const alreadyExists = connections.some(connection => 
+                (connection.from === from && connection.to === to) ||
+                (connection.from === to && connection.to === from)
+                )
+
+                if (from !== to && !alreadyExists) {
+                    setConnections(prev => [
+                        ...prev,
+                        {
+                            id: generateId(),
+                            from,
+                            to
+                        }
+                    ])
+                }
+                console.log("Connection: ", from, " to ", to)
+                console.log(connections)
+            }
+        }
+
+        activeConnection.current = null
+        setDraftConnection(null)
     }
 
     function handleMouseDown(e){
+
+        if (e.target.closest(".pin")) return
+        if (e.target.closest(".contextMenu")) return
         
         isDragging.current = true
 
@@ -344,6 +440,19 @@ function App(){
     }
 
     function handleMouseMove(e){
+
+        if(activeConnection.current !== null){
+
+            const rect = canvasRef.current.getBoundingClientRect()
+
+            const x = (e.clientX - rect.left - position.x) / position.zoom
+            const y = (e.clientY - rect.top - position.y) / position.zoom
+
+            setDraftConnection(prev => ({
+                ...prev,
+                to: { x, y }
+            }))
+        }
 
         if(draggingNoteId.current !== null){
 

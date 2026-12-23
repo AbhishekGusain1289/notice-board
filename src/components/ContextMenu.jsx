@@ -10,8 +10,6 @@ function ContextMenu({position, onCreateNote, onCreateChecklist, onPointerDown})
 
     const contextItems= [["Create Note", onCreateNote], ["Create Checklist", onCreateChecklist]]
 
-
-    console.log("hello")
     return(
         <div
             style={{
