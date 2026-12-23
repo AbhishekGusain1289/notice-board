@@ -21,11 +21,10 @@ function App(){
     const [connections, setConnections] = useState([])
     const activeConnection = useRef(null)
     const [draftConnection, setDraftConnection] = useState(null)
-    const [selectedConnectionId, setSelectedConnectionId] = useState(null)
 
     const draggingNoteId = useRef(null)
     const lastNoteMousePosition = useRef({x: 0, y: 0})
-    const [selectedItemId, setSelectedItemId] = useState(null)
+    const [selected, setSelected] = useState(null)
 
 
     const [items, setItems] = useState([])
@@ -67,26 +66,23 @@ function App(){
 
     useEffect(() => {
         function handleKeyDown(e){
-            if (e.key === "Delete") {
-                if (selectedItemId !== null) {
-                    setItems(prev => prev.filter(item => item.id !== selectedItemId))
+            if (e.key === "Delete" && selected) {
+                if (selected.type === "item") {
+                    setItems(prev => prev.filter(item => item.id !== selected.id))
 
                     setConnections(prev => prev.filter(connection =>
-                        connection.from !== selectedItemId &&
-                        connection.to !== selectedItemId
+                        connection.from !== selected.id &&
+                        connection.to !== selected.id
                     ))
-
-                    setSelectedItemId(null)
                 }
 
-                if (selectedConnectionId !== null) {
-                    
+                if (selected.type === "connection") {
                     setConnections(prev => prev.filter(
-                        connection => connection.id !== selectedConnectionId
+                        connection => connection.id !== selected.id
                     ))
-
-                    setSelectedConnectionId(null)
                 }
+
+                setSelected(null)
             }
         }
 
@@ -97,7 +93,7 @@ function App(){
             document.removeEventListener("keydown", handleKeyDown)
         }
         
-    }, [selectedItemId, selectedConnectionId])
+    }, [selected])
 
 
     return(
@@ -144,7 +140,7 @@ function App(){
                         connections={connections}
                         draftConnection = {draftConnection}
                         items={items}
-                        onSelectConnection={setSelectedConnectionId}
+                        onSelectConnection={id => setSelected({ type: "connection", id })}
 
                     >
 
@@ -158,7 +154,7 @@ function App(){
                                     key={item.id}
                                     item={item}
                                     onPointerDown={(e) => handleItemMouseDown(e, item.id)}
-                                    isSelected={selectedItemId === item.id}
+                                    isSelected={selected?.type === "item" && selected.id === item.id}
                                     zoom = {position.zoom}
                                     onResize={(id, width, height) => {
                                         setItems(prev => prev.map(item =>
@@ -377,7 +373,7 @@ function App(){
         if (e.target.closest(".pin")) return
         e.stopPropagation()
         
-        setSelectedItemId(id)
+        setSelected({ type: "item", id })
 
         draggingNoteId.current = id
 

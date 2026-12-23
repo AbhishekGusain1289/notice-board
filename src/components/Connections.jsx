@@ -55,7 +55,10 @@ export default function Connections({ connections, items, draftConnection, onSel
                         y2={line.to.y}
                         stroke="transparent"
                         strokeWidth="16"
-                        onClick={() => onSelectConnection(line.id)}
+                        onClick={e => {
+                            e.stopPropagation()
+                            onSelectConnection(line.id)
+                        }}
                         onPointerDown={e => e.stopPropagation()}
                         />
                     <line
@@ -67,10 +70,6 @@ export default function Connections({ connections, items, draftConnection, onSel
                         stroke="rgb(200, 0, 0)"
                         strokeWidth="2"
                         filter="url(#line-shadow)"
-                        onClick={() => {
-                            console.log("LINE CLICKED:", line.id)
-                            onSelectConnection(line.id)}}
-                        onPointerDown={e => e.stopPropagation()}
                         pointerEvents="none"
                             
                     />
