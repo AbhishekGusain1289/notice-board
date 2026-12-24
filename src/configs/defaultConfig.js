@@ -1,88 +1,88 @@
 const defaultConfig = {
     items: [
-        {
-            "id": "ed12d8ae-386f-4714-96a7-5b84e701447e",
-            "x": 540.9862310170865,
-            "y": 303.31159914099175,
-            "type": "note",
-            "width": 300,
-            "height": 220,
-            "text": "Welcome to Notice Bored.",
-            "heading": "~Hi~!!!"
-        },
-        {
-            "id": "46153a26-d2e1-4418-bf9d-bf88f04041ef",
-            "x": 235.71771506048958,
-            "y": 68.12738579195153,
-            "type": "note",
-            "width": 300,
-            "height": 220,
-            "text": "By Double Clicking",
-            "heading": "Create Notes"
-        },
-        {
-            "id": "c961fb98-2819-4d29-bf78-588fc389a1a9",
-            "type": "checklist",
-            "x": 911.1419969934777,
-            "y": 23.20848797070738,
-            "width": 300,
-            "height": 300,
-            "heading": "Lists",
-            "tasks": [
-                {
-                    "text": "You can",
-                    "checked": false
-                },
-                {
-                    "text": "also add",
-                    "checked": false
-                },
-                {
-                    "text": "Checklists",
-                    "checked": false
-                },
-                {
-                    "text": "with right click",
-                    "checked": true
-                }
-            ]
-        },
-        {
-            "id": "d27b362b-a32f-44af-a1a2-c471054ad914",
-            "x": 1140.1637378482092,
-            "y": 296.13247439149643,
-            "type": "note",
-            "width": 300,
-            "height": 220,
-            "text": "Drag pins from one to another to connect them with threads",
-            "heading": "Threads"
-        },
-        {
-            "id": "c9b1a498-916d-4f53-8e97-841cadbf6300",
-            "type": "image",
-            "src": "https://images.unsplash.com/photo-1797640018620-4f477d239fe9?q=80&w=1096&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-            "x": 59.97547946350939,
-            "y": 307.19353750663663,
-            "width": 380.24987102231273,
-            "height": 277.5824058462883,
-            "description": "Drag or Paste Images"
-        },
-        {
-            "id": "448a6d15-5133-42fd-a8f0-810aa8ffba08",
-            "type": "checklist",
-            "x": 896.0907139662063,
-            "y": 434.1435140687489,
-            "width": 300,
-            "height": 300,
-            "heading": "My Website",
-            "tasks": [
-                {
-                    "checked": true,
-                    "text": "abhishek-gusain.site"
-                }
-            ]
-        }
-    ],
+    {
+        "id": "ed12d8ae-386f-4714-96a7-5b84e701447e",
+        "x": 668.097233621253,
+        "y": 326.422747551365,
+        "type": "note",
+        "width": 286.4000244140625,
+        "height": 290.3999328613281,
+        "text": "Welcome to Notice Bored.",
+        "heading": "~Hi~!!!"
+    },
+    {
+        "id": "46153a26-d2e1-4418-bf9d-bf88f04041ef",
+        "x": 210.82883295328497,
+        "y": 110.7940711082492,
+        "type": "note",
+        "width": 407.20001220703125,
+        "height": 255.20001220703125,
+        "text": "By Double Clicking",
+        "heading": "Create Notes"
+    },
+    {
+        "id": "c961fb98-2819-4d29-bf78-588fc389a1a9",
+        "type": "checklist",
+        "x": 991.1419969934781,
+        "y": 46.31964485818567,
+        "width": 412.88886176215277,
+        "height": 305.33335367838544,
+        "heading": "Lists",
+        "tasks": [
+            {
+                "text": "You can",
+                "checked": false
+            },
+            {
+                "text": "also add",
+                "checked": false
+            },
+            {
+                "text": "Checklists",
+                "checked": false
+            },
+            {
+                "text": "with right click",
+                "checked": true
+            }
+        ]
+    },
+    {
+        "id": "d27b362b-a32f-44af-a1a2-c471054ad914",
+        "x": 1219.2749303395285,
+        "y": 329.0213700620692,
+        "type": "note",
+        "width": 300,
+        "height": 220,
+        "text": "Drag pins from one to another to connect them with threads",
+        "heading": "Threads"
+    },
+    {
+        "id": "c9b1a498-916d-4f53-8e97-841cadbf6300",
+        "type": "image",
+        "src": "https://images.unsplash.com/photo-1797640018620-4f477d239fe9?q=80&w=1096&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        "x": 94.6421596935441,
+        "y": 312.52685727660196,
+        "width": 380.24987102231273,
+        "height": 277.5824058462883,
+        "description": "Drag or Paste Images"
+    },
+    {
+        "id": "448a6d15-5133-42fd-a8f0-810aa8ffba08",
+        "type": "checklist",
+        "x": 1009.8686545044009,
+        "y": 524.8101875170995,
+        "width": 201.33341471354169,
+        "height": 270.6667073567708,
+        "heading": "My Website",
+        "tasks": [
+            {
+                "checked": true,
+                "text": "abhishek-gusain.site"
+            }
+        ]
+    }
+],
     connections: [
         {
             "id": "6734539b-313c-480d-8c73-eb7e2fe774f3",

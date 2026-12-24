@@ -17,10 +17,12 @@ export default function Connections({ connections, items, draftConnection, onSel
 
         if (!item) return null
 
-        const extraWidth = item.type === "image" ? 24 : 0
+        const width = item.type === "checklist"
+            ? Math.max(item.width, 300)
+            : item.width + (item.type === "image" ? 24 : 0)
 
         return {
-            x: item.x + (item.width + extraWidth)/ 2,
+            x: item.x + width / 2,
             y: item.y + 13
         }
 
