@@ -63,7 +63,7 @@ function Checklist({item, onPointerDown, onResize, zoom, onChange}){
                 <Pin
                     item = {item}
                 />
-                <input type="text" placeholder="Checklist" className="checkListHeading" />
+                <input type="text" placeholder="Checklist" className="checkListHeading" value={item.heading}/>
                 {item.tasks.map((task, index) => (
                     <div key={index}>
 

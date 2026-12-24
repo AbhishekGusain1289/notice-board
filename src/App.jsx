@@ -6,28 +6,29 @@ import CanvasImage from "./components/Image";
 import Checklist from "./components/Checklist";
 import ContextMenu from "./components/ContextMenu";
 import Connections from "./components/Connections";
+import defaultConfig from "./configs/defaultConfig.js"
 
 
 export default App
 
 function App(){
 
-    const [position, setPosition] = useState({x: 0, y: 0, zoom: 1})
+    const [position, setPosition] = useState({x: 0, y: 0, zoom: 0.9})
     const zoomRef = useRef(1)
     const isDragging = useRef(false)
     const lastMousePosition = useRef({x: 0, y: 0})
     const canvasRef = useRef()
     const [contextMenu, setContextMenu] = useState(null)
-    const [connections, setConnections] = useState([])
-    const activeConnection = useRef(null)
     const [draftConnection, setDraftConnection] = useState(null)
-
+    
     const draggingNoteId = useRef(null)
     const lastNoteMousePosition = useRef({x: 0, y: 0})
     const [selected, setSelected] = useState(null)
+    const [connections, setConnections] = useState(defaultConfig.connections)
+    const activeConnection = useRef(null)
 
 
-    const [items, setItems] = useState([])
+    const [items, setItems] = useState(defaultConfig.items)
 
     const itemComponents = {
         note: Note,
@@ -62,7 +63,8 @@ function App(){
 
     useEffect(() => {
         console.log("Updated connections:", connections)
-    }, [connections])
+        console.log("Items:", items)
+    }, [connections, items])
 
     useEffect(() => {
         function handleKeyDown(e){
@@ -236,6 +238,7 @@ function App(){
             y: y,
             width: 300,
             height: 300,
+            heading: "",
             tasks: [""]
         }
 

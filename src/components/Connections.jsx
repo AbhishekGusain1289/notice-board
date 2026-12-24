@@ -12,7 +12,6 @@ export default function Connections({ connections, items, draftConnection, onSel
 
         return {id: connection.id, from, to}
     })
-    console.log("Lines:", lines)
     function getPinPosition(itemId){
         const item = items.find(item => item.id === itemId)
 
