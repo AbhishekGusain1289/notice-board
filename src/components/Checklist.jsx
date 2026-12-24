@@ -63,7 +63,19 @@ function Checklist({item, onPointerDown, onResize, zoom, onChange}){
                 <Pin
                     item = {item}
                 />
-                <input type="text" placeholder="Checklist" className="checkListHeading" value={item.heading}/>
+                <input 
+                    type="text" 
+                    placeholder="Checklist" 
+                    className="checkListHeading" 
+                    value={item.heading} 
+                    onPointerDown={e => e.stopPropagation()}
+                    onChange={e =>
+                        onChange({
+                            ...item,
+                            heading: e.target.value
+                        })
+                    }
+                />
                 {item.tasks.map((task, index) => (
                     <div key={index}>
 
