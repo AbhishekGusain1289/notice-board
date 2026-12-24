@@ -31,10 +31,10 @@ const defaultConfig = {
         "tasks": [
             {
                 "text": "You can ",
-                "checked": false
+                "checked": true
             },
             {
-                "text": "all add",
+                "text": "also add",
                 "checked": false
             },
             {
@@ -81,7 +81,7 @@ const defaultConfig = {
                 "text": "abhishek-gusain.site"
             },
             {
-                "text": "gusain.com/AbhishekGusain1289",
+                "text": "github.com/AbhishekGusain1289",
                 "checked": false
             },
             {
