@@ -143,6 +143,9 @@ function App(){
                         draftConnection = {draftConnection}
                         items={items}
                         onSelectConnection={id => setSelected({ type: "connection", id })}
+                        selectedConnectionId={
+                            selected?.type === "connection" ? selected.id : null
+                        }
 
                     >
 
@@ -434,7 +437,7 @@ function App(){
             x: e.clientX,
             y: e.clientY
         }
-
+        setSelected(null)
         setContextMenu(null)
     }
 

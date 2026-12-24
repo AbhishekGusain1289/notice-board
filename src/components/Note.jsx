@@ -7,7 +7,7 @@ import Pin from "./Pin"
 export default Note
 
 
-function Note({item, onPointerDown, onChange, onResize}){
+function Note({item, onPointerDown, onChange, onResize, isSelected}){
     const [noteText, setNoteText] = useState("")
     const [noteHeading, setNoteHeading] = useState("")
 
@@ -44,7 +44,7 @@ function Note({item, onPointerDown, onChange, onResize}){
 
     return(
         <div
-            className="note"
+            className={`note ${isSelected ? "selected" : ""}`}
             style={{
                 top: item.y,
                 left: item.x,

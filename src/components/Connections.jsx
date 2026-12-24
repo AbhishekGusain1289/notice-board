@@ -2,7 +2,7 @@ import { Fragment } from "react"
 
 
 
-export default function Connections({ connections, items, draftConnection, onSelectConnection }) {
+export default function Connections({ connections, items, draftConnection, onSelectConnection, selectedConnectionId }) {
 
     const lines = connections.map(connection => {
         const from = getPinPosition(connection.from)
@@ -61,6 +61,7 @@ export default function Connections({ connections, items, draftConnection, onSel
                             onSelectConnection(line.id)
                         }}
                         onPointerDown={e => e.stopPropagation()}
+                        
                         />
                     <line
                         
@@ -69,9 +70,10 @@ export default function Connections({ connections, items, draftConnection, onSel
                         x2={line.to.x}
                         y2={line.to.y}
                         stroke="rgb(200, 0, 0)"
-                        strokeWidth="2"
+                        strokeWidth={line.id === selectedConnectionId ? "4" : "2"}
                         filter="url(#line-shadow)"
                         pointerEvents="none"
+                        
                             
                     />
                     

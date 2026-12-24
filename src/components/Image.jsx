@@ -4,7 +4,7 @@ import Pin from "./Pin"
 
 export default Image
 
-function Image({item, onPointerDown, onResize, zoom, onChange}){
+function Image({item, onPointerDown, onResize, zoom, onChange, isSelected}){
     const resizing = useRef(false)
     const resizeStart = useRef({ x: 0, y: 0, width: 0, height: 0, aspectRatio: 0 })
     const [noteHeading, setNoteHeading] = useState("")
@@ -45,7 +45,7 @@ function Image({item, onPointerDown, onResize, zoom, onChange}){
     return (
         <>
             <div 
-                className="canvasImage"
+                className={`canvasImage ${isSelected ? "selected" : ""}`}
                 key={item.id} 
                 onPointerDown={onPointerDown}
                 onDoubleClick={(e) => e.stopPropagation()}

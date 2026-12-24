@@ -335,3 +335,7 @@ html, body, #root {
     pointer-events: stroke;
     cursor: pointer;
 }
+.selected {
+    outline: 2px dashed black;
+    outline-offset: 5px;
+}

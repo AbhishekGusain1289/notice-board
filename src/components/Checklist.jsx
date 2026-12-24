@@ -4,7 +4,7 @@ import Pin from "./Pin"
 
 export default Checklist
 
-function Checklist({item, onPointerDown, onResize, zoom, onChange}){
+function Checklist({item, onPointerDown, onResize, zoom, onChange, isSelected}){
 
     const [tasks, setTasks] = useState([""])
     const resizing = useRef(false)
@@ -49,7 +49,7 @@ function Checklist({item, onPointerDown, onResize, zoom, onChange}){
     return(
         <>
             <div 
-                className="checklistBackground" 
+                className={`checklistBackground ${isSelected ? "selected" : ""}`}
                 onDoubleClick={(e) => e.stopPropagation()} 
                 onPointerDown={onPointerDown}
                 style={{
