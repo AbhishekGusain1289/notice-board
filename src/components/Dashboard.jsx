@@ -8,8 +8,6 @@ import thread from "../../public/logo/thread.svg"
 function Dashboard(){
 
     return(
-        // <div>
-
             <div className="dashboard">
                 <div className="navbar">
 
@@ -24,16 +22,226 @@ function Dashboard(){
                     </div>
 
                 </div>
-                
-                <div className="newBoard-wrapper">
+                <div>
 
-                    <div className="newBoard">
+                    <div className="newBoard-wrapper">
 
-                        + New Board
+                        <div className="newBoard">
 
+                            + New Board
+
+                        </div>
+                    </div>
+                </div>
+                <div className="existingBoards">
+                    <div
+                        className="yourBoards"
+                    >
+                        Your Boards
+                    </div>
+
+                    <div className="boardsGrid">
+                        <div
+                            className="boardCard-wrapper"
+                        >
+
+                            <div className="boardCard">
+                                <div className="boardPreview"></div>
+                                    <div
+                                        className="boardCardFooter"
+                                    >
+
+                                    <input
+                                        type="text"
+                                        defaultValue="Welcome"
+                                        className=""
+                                        />
+                                    </div>
+                                </div>
+                        </div>
+                        <div
+                            className="boardCard-wrapper"
+                        >
+
+                            <div className="boardCard">
+                                <div className="boardPreview"></div>
+                                    <div
+                                        className="boardCardFooter"
+                                    >
+
+                                    <input
+                                        type="text"
+                                        defaultValue="Welcome"
+                                        className=""
+                                        />
+                                    </div>
+                                </div>
+                        </div>
+                        <div
+                            className="boardCard-wrapper"
+                        >
+
+                            <div className="boardCard">
+                                <div className="boardPreview"></div>
+                                    <div
+                                        className="boardCardFooter"
+                                    >
+
+                                    <input
+                                        type="text"
+                                        defaultValue="Welcome"
+                                        className=""
+                                        />
+                                    </div>
+                                </div>
+                        </div>
+                        <div
+                            className="boardCard-wrapper"
+                        >
+
+                            <div className="boardCard">
+                                <div className="boardPreview"></div>
+                                    <div
+                                        className="boardCardFooter"
+                                    >
+
+                                    <input
+                                        type="text"
+                                        defaultValue="Welcome"
+                                        className=""
+                                        />
+                                    </div>
+                                </div>
+                        </div>
+                        <div
+                            className="boardCard-wrapper"
+                        >
+
+                            <div className="boardCard">
+                                <div className="boardPreview"></div>
+                                    <div
+                                        className="boardCardFooter"
+                                    >
+
+                                    <input
+                                        type="text"
+                                        defaultValue="Welcome"
+                                        className=""
+                                        />
+                                    </div>
+                                </div>
+                        </div>
+                        <div
+                            className="boardCard-wrapper"
+                        >
+
+                            <div className="boardCard">
+                                <div className="boardPreview"></div>
+                                    <div
+                                        className="boardCardFooter"
+                                    >
+
+                                    <input
+                                        type="text"
+                                        defaultValue="Welcome"
+                                        className=""
+                                        />
+                                    </div>
+                                </div>
+                        </div>
+                        <div
+                            className="boardCard-wrapper"
+                        >
+
+                            <div className="boardCard">
+                                <div className="boardPreview"></div>
+                                    <div
+                                        className="boardCardFooter"
+                                    >
+
+                                    <input
+                                        type="text"
+                                        defaultValue="Welcome"
+                                        className=""
+                                        />
+                                    </div>
+                                </div>
+                        </div>
+                        <div
+                            className="boardCard-wrapper"
+                        >
+
+                            <div className="boardCard">
+                                <div className="boardPreview"></div>
+                                    <div
+                                        className="boardCardFooter"
+                                    >
+
+                                    <input
+                                        type="text"
+                                        defaultValue="Welcome"
+                                        className=""
+                                        />
+                                    </div>
+                                </div>
+                        </div>
+                        <div
+                            className="boardCard-wrapper"
+                        >
+
+                            <div className="boardCard">
+                                <div className="boardPreview"></div>
+                                    <div
+                                        className="boardCardFooter"
+                                    >
+
+                                    <input
+                                        type="text"
+                                        defaultValue="Welcome"
+                                        className=""
+                                        />
+                                    </div>
+                                </div>
+                        </div>
+                        <div
+                            className="boardCard-wrapper"
+                        >
+
+                            <div className="boardCard">
+                                <div className="boardPreview"></div>
+                                    <div
+                                        className="boardCardFooter"
+                                    >
+
+                                    <input
+                                        type="text"
+                                        defaultValue="Welcome"
+                                        className=""
+                                        />
+                                    </div>
+                                </div>
+                        </div>
+                        <div
+                            className="boardCard-wrapper"
+                        >
+
+                            <div className="boardCard">
+                                <div className="boardPreview"></div>
+                                    <div
+                                        className="boardCardFooter"
+                                    >
+
+                                    <input
+                                        type="text"
+                                        defaultValue="Welcome"
+                                        className=""
+                                        />
+                                    </div>
+                                </div>
+                        </div>
+                    
                     </div>
                 </div>
             </div>
-        // {/* </div> */}
     )
 }

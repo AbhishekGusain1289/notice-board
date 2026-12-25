@@ -4,11 +4,19 @@
     position: fixed;
     inset: 0;
 }
-
 html, body, #root {
     width: 100%;
-    height: 100%;
+    min-height: 100%;
     margin: 0;
+}
+
+body {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+#root {
+    min-height: 100vh;
 }
 
 .canvas{
@@ -341,7 +349,9 @@ html, body, #root {
 }
 .dashboard{
     background-color: #1769aa;
-    height: 100%;
+    min-height: 100vh;
+    height: auto;
+
 }
 .navbar{
     width: 100%;
@@ -370,6 +380,7 @@ html, body, #root {
 }
 .navbar-login{
     transform: translateX(-50%);
+    font-size: 14px;
     /* font-weight: 600; */
     color: white;
 
@@ -377,13 +388,13 @@ html, body, #root {
 .newBoard{
     display: flex;
     width: 250px;
-    height: 100px;
+    height: 90px;
     
-    background-color: rgba(0,0,0, 0.45);
+    background-color: rgba(0,0,0, 0.4);
     backdrop-filter: blur(50px);
     -webkit-backdrop-filter: blur(50px);
     
-    border: 2px dashed rgba(0, 0, 0, 1);
+    border: 2px dashed rgba(0, 0, 0, 0.5);
     align-items: center;
     align-content: center;
     justify-content: center;
@@ -396,7 +407,7 @@ html, body, #root {
     
 }
 .newBoard-wrapper{
-    position: absolute;
+    position: relative;
     background: repeating-linear-gradient(
         45deg,
         transparent 0px,
@@ -407,8 +418,83 @@ html, body, #root {
     /* background-color: aqua; */
     margin: 30px;
     border-radius: 20px;
+    width: 250px;
+    height: 90px;
     box-shadow: inset 0 0 0 1px white;
 }
 .newBoard:hover{
     transform: translate(-8px, -8px);
+}
+.existingBoards {
+    margin: 30px;
+    color: white;
+}
+
+.yourBoards {
+    margin-bottom: 20px;
+}
+.boardCard-wrapper{
+    position: relative;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent 0px,
+        transparent 8px,
+        white 8px,
+        white 8.5px
+    );
+    /* background-color: aqua; */
+    /* margin: 30px; */
+    border-radius: 20px;
+    width: 220px;
+    height: 220px;
+    box-shadow: inset 0 0 0 1px white;
+}
+.boardsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 250px);
+    gap: 30px;
+    width: 100%;
+}
+
+.boardCard {
+    width: 220px;
+    height: 220px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(0, 0, 0, 0.5);
+    background: #1769aa;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+
+    transition: transform 0.2s ease;
+}
+
+.boardCard:hover{
+    transform: translate(-8px, -8px);
+}
+
+.boardPreview {
+    flex: 1;
+}
+
+.boardCardFooter {
+    height: 45px;
+    background: rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.boardCardFooter input {
+    width: 90%;
+    background: transparent;
+    border-style: none;
+    border: none;
+    outline: none;
+    color: white;
+    text-align: center;
+    font-size: 16px;
+    font-family: inherit;
 }
