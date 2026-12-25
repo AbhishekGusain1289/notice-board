@@ -339,3 +339,76 @@ html, body, #root {
     outline: 2px dashed black;
     outline-offset: 5px;
 }
+.dashboard{
+    background-color: #1769aa;
+    height: 100%;
+}
+.navbar{
+    width: 100%;
+    height: auto;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    border-bottom: 2px dashed rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.navbar-thread{
+    width: 50px;
+    height: auto;
+    margin: 20px;
+}
+
+.navbar-name{
+    transform: translateX(-50%);
+    font-weight: 500;
+    color: white;
+
+}
+.navbar-login{
+    transform: translateX(-50%);
+    /* font-weight: 600; */
+    color: white;
+
+}
+.newBoard{
+    display: flex;
+    width: 250px;
+    height: 100px;
+    
+    background-color: rgba(0,0,0, 0.45);
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    
+    border: 2px dashed rgba(0, 0, 0, 1);
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    justify-items: center;
+    color: white;
+    border-radius: 20px;
+    transition: transform 0.2s ease;
+    z-index: 5;
+    /* font-size: 10px; */
+    
+}
+.newBoard-wrapper{
+    position: absolute;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent 0px,
+        transparent 8px,
+        white 8px,
+        white 8.5px
+    );
+    /* background-color: aqua; */
+    margin: 30px;
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 1px white;
+}
+.newBoard:hover{
+    transform: translate(-8px, -8px);
+}

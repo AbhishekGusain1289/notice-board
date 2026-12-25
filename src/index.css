@@ -20,3 +20,7 @@ html, body, #root {
 .logo{
     border-radius: 50%;
 }
+::selection {
+    background: rgb(255, 253, 135);
+    color: #222;
+}

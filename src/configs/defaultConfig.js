@@ -58,16 +58,6 @@ const defaultConfig = {
         "heading": "Threads"
     },
     {
-        "id": "c9b1a498-916d-4f53-8e97-841cadbf6300",
-        "type": "image",
-        "src": "https://images.unsplash.com/photo-1797640018620-4f477d239fe9?q=80&w=1096&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-        "x": 94.6421596935441,
-        "y": 312.52685727660196,
-        "width": 380.24987102231273,
-        "height": 277.5824058462883,
-        "description": "Drag or Paste Images"
-    },
-    {
         "id": "448a6d15-5133-42fd-a8f0-810aa8ffba08",
         "type": "checklist",
         "x": 1025.8685459974563,
@@ -89,6 +79,16 @@ const defaultConfig = {
                 "checked": true
             }
         ]
+    },
+    {
+        "id": "2ba32df4-932e-4438-bdb5-b44d2a8baa95",
+        "type": "image",
+        "src": "./logo/logo.png",
+        "x": 145.55552164713512,
+        "y": 318.4444427490228,
+        "width": 306,
+        "height": 306,
+        "description": "Drag or Paste Images"
     }
 ],
     connections: [
@@ -108,14 +108,14 @@ const defaultConfig = {
         "to": "c961fb98-2819-4d29-bf78-588fc389a1a9"
     },
     {
-        "id": "27c32fe7-77ea-4c9d-90f0-0ddab480f19c",
-        "from": "c9b1a498-916d-4f53-8e97-841cadbf6300",
-        "to": "46153a26-d2e1-4418-bf9d-bf88f04041ef"
-    },
-    {
         "id": "27d58ec4-81fb-4c40-86a8-0b7af54abe89",
         "from": "448a6d15-5133-42fd-a8f0-810aa8ffba08",
         "to": "ed12d8ae-386f-4714-96a7-5b84e701447e"
+    },
+    {
+        "id": "120a1dad-0eab-4def-9aed-e587c928042e",
+        "from": "2ba32df4-932e-4438-bdb5-b44d2a8baa95",
+        "to": "46153a26-d2e1-4418-bf9d-bf88f04041ef"
     }
 ]
 }
